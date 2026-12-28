@@ -6,7 +6,6 @@
 <title>QRIS Logo Maker by Arsya</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <style>
 :root{--ink:#161616;--kuning:#ffd93d;--pink:#ff9ecb;--mint:#8ce8c3;--biru:#8ecbff;--krem:#fff6e5}
 *{box-sizing:border-box;font-family:"Plus Jakarta Sans",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -48,10 +47,6 @@ button:active,.btn:active,.tab:active,.join:active,.chatAdmin:active{transform:t
 .grid img.on{outline:4px solid var(--kuning)}
 .canvasWrap{position:relative;width:min(100%,460px);margin:16px 0}
 canvas{width:100%;display:block;border-radius:24px;touch-action:none;cursor:grab;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;border-radius:24px;background:rgba(255,246,229,.94);font-weight:800;z-index:2}
-.loading.on{display:flex}
-.spinner{width:54px;height:54px;border-radius:50%;border:6px solid rgba(22,22,22,.18);border-top-color:var(--ink);animation:spin .75s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 .join{display:block;text-align:left;margin-top:14px;padding:16px;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);font-weight:900;text-decoration:none}
 .modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(22,22,22,.45)}
 .modalBox{background:#fff0b3;border:3px solid var(--ink);border-radius:30px;box-shadow:9px 9px 0 var(--ink);padding:28px;max-width:440px;text-align:left}
@@ -60,9 +55,6 @@ canvas{width:100%;display:block;border-radius:24px;touch-action:none;cursor:grab
 .section.on{display:block}
 .section h2{font-size:36px;margin:14px 0;text-shadow:3px 3px 0 var(--kuning)}
 .section.on .card,.section.on .row,.section.on .grid,.section.on .canvasWrap{animation:naik .7s cubic-bezier(.16,1,.3,1) both}
-.section.on .card:nth-of-type(2){animation-delay:.07s}
-.section.on .card:nth-of-type(3){animation-delay:.14s}
-.section.on .card:nth-of-type(4){animation-delay:.21s}
 @keyframes naik{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card{border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:20px;margin:14px 0;text-align:left}
 .card:nth-of-type(1){background:#fff0b3}
@@ -74,7 +66,6 @@ canvas{width:100%;display:block;border-radius:24px;touch-action:none;cursor:grab
 .card p{margin:0}
 #bgResult{max-width:100%;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);display:none;margin:14px 0;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/24px 24px}
 input[type=file]{display:none}
-input[type=range]{accent-color:var(--ink)}
 input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);font:inherit}
 .lockedWrap{position:relative;border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#000;min-height:420px}
 .lockedWrap .grid{padding:16px}
@@ -83,7 +74,6 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 .lockOverlay{position:absolute;inset:0;background:#000;color:#fff;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;text-align:left;padding:24px;z-index:3;transition:opacity .6s}
 .lockedWrap.kebuka .lockOverlay{opacity:0;pointer-events:none}
 .lockOverlay h2{font-size:38px;color:#fff;text-shadow:3px 3px 0 #ec4899}
-.lockOverlay .maskText{color:#fff}
 .lockOverlay p{color:#e2e8f0}
 .chatAdmin{display:inline-block;margin-top:12px;padding:15px 22px;border-radius:999px;background:var(--mint);color:var(--ink);font-weight:900;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 #premiumMaker{display:none}
@@ -111,22 +101,22 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 <span class="maskWrap"><span class="maskText">Bikin logo QRIS</span></span>
 <span class="maskWrap"><span class="maskText">tanpa ribet.</span></span>
 </h1>
-<p>Tempel QR kamu, otomatis kepotong kotak, langsung nempel ke template. Ga perlu edit manual lagi.</p>
+<p>Upload QR kamu, atur sendiri posisinya, gede-kecilin sendiri, langsung download.</p>
 <div class="badges">
 <span class="badge">FULL HD</span>
-<span class="badge">OTOMATIS KEPOTONG</span>
+<span class="badge">ATUR POSISI SENDIRI</span>
 <span class="badge">PREMIUM 5K</span>
 </div>
 <button class="primary" onclick="show('maker')">Mulai Bikin QRIS</button>
 </div>
 
 <div class="glass">
-<div class="info" id="info">Tempel QR kamu, otomatis kepotong dan nempel ke template.</div>
+<div class="info">Upload QR, seret buat pindah, tarik titik pojok buat gede-kecilin, centang ijo kalo udah pas.</div>
 
 <section class="section on" id="home">
 <h2>Kenapa pake ini?</h2>
 <div class="card"><div class="num">01</div><b>QRIS Maker</b>
-<p>Pilih template, tambah QR, atur putihnya, pindahin QR ke mana aja, download Full HD.</p></div>
+<p>Pilih template, tambah QR, atur posisi dan ukuran QR sendiri kayak di ibis Paint, download Full HD.</p></div>
 <div class="card"><div class="num">02</div><b>Hapus Background</b>
 <p>Hapus background karakter, anime, foto orang, atau gambar apapun. Hasilnya PNG transparan.</p></div>
 <div class="card"><div class="num">03</div><b>QRIS Maker Premium</b>
@@ -140,14 +130,10 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 <div class="row">
 <label class="btn primary">Tambah QRIS<input id="qr" type="file" accept="image/*"></label>
 <label><input id="hapus" type="checkbox"> Hapus putih QR</label>
-<label>Ukuran QR <input id="zoom" type="range" min="15" max="130" value="100"></label>
 <button class="primary" id="dl">Download Full HD</button>
 </div>
-<p style="font-weight:700">Pilih template, QR langsung muncul. Seret QR-nya buat pindah ke mana aja.</p>
-<div class="canvasWrap">
-<canvas id="cv" width="2048" height="2048"></canvas>
-<div class="loading" id="loading"><div class="spinner"></div><div>Motong QR kamu...</div></div>
-</div>
+<p style="font-weight:700">Seret tengah QR buat pindah. Tarik titik pojok keluar buat gedein, dorong masuk buat kecilin. Titik bulet di atas buat muter. Centang ijo kalo udah pas.</p>
+<div class="canvasWrap"><canvas id="cv" width="1024" height="1024"></canvas></div>
 </section>
 
 <section class="section" id="remover">
@@ -174,7 +160,7 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 <a class="chatAdmin" id="chatAdmin2" target="_blank" href="#">Chat Admin 2 Beli Premium 5K</a>
 </div>
 </div>
-<div class="card" id="kodeCard">
+<div class="card">
 <p><b>Udah dapet kode dari admin?</b></p>
 <input type="text" id="kodePremium" placeholder="ARSYA-XXXXXXXXXX-XXXXXXX" style="text-transform:uppercase">
 <div class="row"><button class="primary" id="cekKode">Buka QRIS Maker Premium</button></div>
@@ -184,14 +170,10 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 <div class="row">
 <label class="btn primary">Tambah QRIS Premium<input id="qrPremium" type="file" accept="image/*"></label>
 <label><input id="hapusPremium" type="checkbox"> Hapus putih QR</label>
-<label>Ukuran QR <input id="zoomPremium" type="range" min="15" max="130" value="100"></label>
 <button class="primary" id="dlPremium">Download Premium Full HD</button>
 </div>
-<p style="font-weight:700">Klik logo premium di atas, terus seret QR-nya buat pindah.</p>
-<div class="canvasWrap">
-<canvas id="cvPremium" width="2048" height="2048"></canvas>
-<div class="loading" id="loadingPremium"><div class="spinner"></div><div>Motong QR kamu...</div></div>
-</div>
+<p style="font-weight:700">Klik logo premium di atas, terus atur QR-nya kayak di ibis.</p>
+<div class="canvasWrap"><canvas id="cvPremium" width="1024" height="1024"></canvas></div>
 </div>
 </section>
 </div>
@@ -203,318 +185,193 @@ input[type=text]{width:100%;padding:14px;background:#fff;color:var(--ink);border
 <button type="button" class="tab" data-s="remover">Hapus BG</button>
 <button type="button" class="tab" data-s="premium">💰 Premium</button>
 </nav>
+
 <script>
-const S=2048;
-const RAHASIA='arsya-premium-5k-jangan-diganti';
-const NOMOR_ADMIN_1='6281957402596';
-const NOMOR_ADMIN_2='6285123363244';
-const SB_URL='https://duvdflqjulwlirobioda.supabase.co';
-const SB_KEY='sb_publishable_4F6fJ8PTeIq3dkt8C5LJoA_KYASeKDq';
-let premiumOnline=[];
+// ===== GANTI DI SINI AJA =====
+const WA1='6280000000000';
+const WA2='6280000000000';
+const LINK_SALURAN='#';
+// ==============================
+document.getElementById('joinBtn').href=LINK_SALURAN;
+document.getElementById('chatAdmin1').href='https://wa.me/'+WA1;
+document.getElementById('chatAdmin2').href='https://wa.me/'+WA2;
 
-let audioCtx=null;
-function bunyiClick(){
- try{
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioCtx.state==='suspended')audioCtx.resume();
-  let t=audioCtx.currentTime;
-  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='sine';
-  o.frequency.setValueAtTime(880,t);
-  o.frequency.exponentialRampToValueAtTime(520,t+.07);
-  g.gain.setValueAtTime(.12,t);
-  g.gain.exponentialRampToValueAtTime(.001,t+.09);
-  o.connect(g);g.connect(audioCtx.destination);
-  o.start(t);o.stop(t+.1);
- }catch(e){}
-}
-document.addEventListener('click',e=>{
- if(e.target.closest('button,.btn,.tab,.join,.chatAdmin,.grid img'))bunyiClick();
-});
-
-async function sbAmbil(path){
- let r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{apikey:SB_KEY}});
- if(!r.ok)throw new Error(await r.text());
- return r.json();
-}
-async function ambilOnline(){
- try{
-  let settings=await sbAmbil('settings?select=*');
-  settings.forEach(s=>{
-   if(s.kunci==='info'&&s.nilai)info.textContent=s.nilai;
-   if(s.kunci==='joinText'&&s.nilai)joinBtn.textContent=s.nilai;
-   if(s.kunci==='joinLink'&&s.nilai)joinBtn.href=s.nilai;
-  });
-  let logos=await sbAmbil('logos?select=*&order=created_at.asc');
-  logos.filter(x=>x.jenis==='logo').forEach(x=>add(x.gambar));
-  premiumOnline=logos.filter(x=>x.jenis==='premium').map(x=>x.gambar);
-  tampilPremium();
- }catch(e){console.log('Supabase gagal',e)}
-}
-
-let tpl=new Image(),qrImg=null,slot={x:.18,y:.28,w:.64,h:.45};
-let pos=null,target=null,vel={x:0,y:0},drag=null,last=null;
-let bgBlob=null,zoomNow=100,qrWhiteCache=null;
-const grid=document.getElementById('grid'),ctx=cv.getContext('2d');
-ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-
-function masking(){
- document.querySelectorAll('.section.on h2').forEach(h=>{
-  if(h.dataset.mask)return;
-  h.dataset.mask='1';
-  h.innerHTML='<span class="maskWrap"><span class="maskText">'+h.innerHTML+'</span></span>';
- });
-}
 function show(id){
- document.querySelectorAll('.section').forEach(x=>x.classList.toggle('on',x.id===id));
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
- masking();
- document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===id));
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.s));
-masking();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.s));
 
-function add(src){let i=document.createElement('img');i.src=src;i.loading='lazy';
-i.onerror=()=>i.remove();
-i.onclick=()=>{document.querySelectorAll('#grid img').forEach(x=>x.classList.remove('on'));i.classList.add('on');load(src)};
-grid.append(i)}
-for(let i=1;i<=100;i++)add('logoqr'+i+'.jpg');
+function bikinMaker(o){
+  const cv=o.cv,ctx=cv.getContext('2d'),S=1024;
+  cv.width=S;cv.height=S;
+  let tpl=null,qr=null,qrAsli=null;
+  let x=S/2,y=S/2,ukuran=380,sudut=0,terkunci=true;
+  let mode=null,awal=null,antri=false;
 
-function load(s){tpl=new Image();tpl.onload=()=>{detect();pos=target=null;draw()};tpl.src=s}
-load('logoqr2.jpg');
-
-function detect(){let c=document.createElement('canvas');c.width=c.height=256;
-let x=c.getContext('2d');x.drawImage(tpl,0,0,256,256);
-let d=x.getImageData(0,0,256,256).data,a=256,b=256,e=0,f=0,n=0;
-for(let j=25;j<238;j++)for(let i=6;i<250;i++){let p=(j*256+i)*4;
-if(d[p]>242&&d[p+1]>242&&d[p+2]>242){n++;a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);f=Math.max(f,j)}}
-slot=n>1000?{x:a/256,y:b/256,w:(e-a)/256,h:(f-b)/256}:{x:.25,y:.3,w:.5,h:.4}}
-
-function crop(img){let c=document.createElement('canvas');
-let s=Math.min(1,2000/Math.max(img.width,img.height));
-c.width=img.width*s;c.height=img.height*s;
-let x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
-let code=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
-let o=document.createElement('canvas');o.width=o.height=1600;
-let ox=o.getContext('2d');ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';
-ox.fillStyle='#fff';ox.fillRect(0,0,1600,1600);
-if(!code){ox.drawImage(img,0,0,1600,1600);return o}
-let L=code.location;
-let xs=[L.topLeftCorner.x,L.topRightCorner.x,L.bottomLeftCorner.x,L.bottomRightCorner.x];
-let ys=[L.topLeftCorner.y,L.topRightCorner.y,L.bottomLeftCorner.y,L.bottomRightCorner.y];
-let side=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
-let pad=side*.14,cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
-let w=side+pad*2,x0=Math.max(0,cx-w/2),y0=Math.max(0,cy-w/2);
-ox.drawImage(c,x0,y0,w,w,0,0,1600,1600);return o}
-
-function white(src){let c=document.createElement('canvas');c.width=c.height=1600;
-let x=c.getContext('2d');x.drawImage(src,0,0,1600,1600);
-let m=x.getImageData(0,0,1600,1600),d=m.data;
-for(let i=0;i<d.length;i+=4)if(d[i]>232&&d[i+1]>232&&d[i+2]>232)d[i+3]=0;
-x.putImageData(m,0,0);return c}
-
-function qrSize(){return Math.min(slot.w,slot.h)*S*(zoomNow/100)}
-function draw(){ctx.clearRect(0,0,S,S);ctx.drawImage(tpl,0,0,S,S);if(!qrImg)return;
-let size=qrSize();
-if(!pos){pos={x:slot.x*S+(slot.w*S-size)/2,y:slot.y*S+(slot.h*S-size)/2};target={...pos}}
-let q=qrImg;
-if(hapus.checked){if(!qrWhiteCache)qrWhiteCache=white(qrImg);q=qrWhiteCache}
-ctx.drawImage(q,pos.x,pos.y,size,size)}
-
-(function physics(){zoomNow+=(zoom.value-zoomNow)*.14;
-if(pos&&target){
- if(!drag){target.x+=vel.x;target.y+=vel.y;vel.x*=.92;vel.y*=.92}
- pos.x+=(target.x-pos.x)*.22;pos.y+=(target.y-pos.y)*.22;draw();
-}
-requestAnimationFrame(physics)})();
-
-function terima(f){loading.classList.add('on');let i=new Image();
-i.onload=()=>setTimeout(()=>{qrImg=crop(i);qrWhiteCache=null;pos=target=null;vel={x:0,y:0};draw();loading.classList.remove('on')},450);
-i.onerror=()=>loading.classList.remove('on');
-i.src=URL.createObjectURL(f)}
-qr.onchange=e=>{if(e.target.files[0])terima(e.target.files[0])};
-hapus.onchange=draw;
-addEventListener('paste',e=>{if(!maker.classList.contains('on'))return;
-let f=[...e.clipboardData.files][0];if(f)terima(f)});
-
-function point(e){let r=cv.getBoundingClientRect();
-return{x:(e.clientX-r.left)*S/r.width,y:(e.clientY-r.top)*S/r.height}}
-cv.onpointerdown=e=>{if(!qrImg||!target)return;let p=point(e),s=qrSize();
-if(p.x>target.x&&p.x<target.x+s&&p.y>target.y&&p.y<target.y+s){
-drag={dx:p.x-target.x,dy:p.y-target.y};last=p;vel={x:0,y:0};cv.setPointerCapture(e.pointerId)}};
-cv.onpointermove=e=>{if(!drag)return;let p=point(e);
-vel={x:p.x-last.x,y:p.y-last.y};last=p;target.x=p.x-drag.dx;target.y=p.y-drag.dy};
-cv.onpointerup=()=>drag=null;
-
-dl.onclick=()=>{if(target)pos={...target};zoomNow=+zoom.value;draw();
-let a=document.createElement('a');a.download='logoqr-fullhd.jpg';a.href=cv.toDataURL('image/jpeg',.95);a.click()};
-
-bgInput.onchange=async e=>{
- let file=e.target.files[0];if(!file)return;
- bgStatus.textContent='Lagi deteksi karakter... pertama kali agak lama karena download model AI dulu.';
- bgResult.style.display='none';
- try{
-  const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
-  bgBlob=await mod.removeBackground(file,{progress:(k,cur,total)=>{
-   if(total)bgStatus.textContent='Loading AI '+Math.round(cur/total*100)+'%'}});
-  bgResult.src=URL.createObjectURL(bgBlob);
-  bgResult.style.display='block';bgDownload.style.display='inline-block';
-  bgStatus.textContent='Berhasil, backgroundnya udah ilang.';
- }catch(err){bgStatus.textContent='Gagal proses, coba gambar lain / refresh. '+err.message}
-};
-bgDownload.onclick=()=>{let a=document.createElement('a');
-a.download='tanpa-background.png';a.href=URL.createObjectURL(bgBlob);a.click()};
-
-let teksBeli=encodeURIComponent('Halo bang, gw mau beli logo premium 5K');
-chatAdmin1.href='https://wa.me/'+NOMOR_ADMIN_1+'?text='+teksBeli;
-chatAdmin2.href='https://wa.me/'+NOMOR_ADMIN_2+'?text='+teksBeli;
-
-function hashKode(teks){
- let h1=2166136261,h2=42424242,s=RAHASIA+teks;
- for(let i=0;i<s.length;i++){
-  h1^=s.charCodeAt(i);h1=Math.imul(h1,16777619);
-  h2^=s.charCodeAt(i)+i;h2=Math.imul(h2,1597334677);
- }
- return (h1>>>0).toString(36).toUpperCase().padStart(7,'0').slice(0,7);
-}
-function cekKodeAsli(kode){
- let p=kode.trim().toUpperCase().split('-');
- return p.length===3&&p[0]==='ARSYA'&&p[1].length===10&&hashKode(p[1])===p[2];
-}
-
-let tplPremium=new Image(),qrPremiumImg=null;
-let slotPremium={x:.18,y:.28,w:.64,h:.45};
-let posPremium=null,targetPremium=null,velPremium={x:0,y:0};
-let dragPremium=null,lastPremium=null,zoomPremiumNow=100,whitePremiumCache=null;
-const ctxPremium=cvPremium.getContext('2d');
-ctxPremium.imageSmoothingEnabled=true;ctxPremium.imageSmoothingQuality='high';
-
-function bukaPremium(){
- lockedWrap.classList.remove('terkunci');
- lockedWrap.classList.add('kebuka');
- premiumMaker.classList.add('on');
- kodeCard.style.display='none';
- tampilPremium();
-}
-cekKode.onclick=()=>{
- if(!cekKodeAsli(kodePremium.value)){
-  premiumStatus.textContent='Kode salah. Kode acak / ngarang ga bisa buka premium.';
-  return;
- }
- localStorage.premium='yes';
- bukaPremium();
-};
-
-function tampilPremium(){
- premiumGrid.innerHTML='';
- let logos=[
-  'premium1.jpg','premium2.jpg','premium3.jpg','premium4.jpg','premium5.jpg',
-  'premium6.jpg','premium7.jpg','premium8.jpg','premium9.jpg','premium10.jpg',
-  ...premiumOnline
- ];
- logos.forEach(src=>{
-  let i=document.createElement('img');
-  i.src=src;i.onerror=()=>i.remove();
-  i.onclick=()=>{
-   if(localStorage.premium!=='yes')return;
-   document.querySelectorAll('#premiumGrid img').forEach(x=>x.classList.remove('on'));
-   i.classList.add('on');loadPremium(src);
-  };
-  premiumGrid.append(i);
- });
-}
-
-function detectPremium(){
- let c=document.createElement('canvas');c.width=c.height=256;
- let x=c.getContext('2d');x.drawImage(tplPremium,0,0,256,256);
- let d=x.getImageData(0,0,256,256).data,a=256,b=256,e=0,f=0,n=0;
- for(let j=25;j<238;j++)for(let i=6;i<250;i++){let p=(j*256+i)*4;
- if(d[p]>242&&d[p+1]>242&&d[p+2]>242){n++;a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);f=Math.max(f,j)}}
- slotPremium=n>1000?{x:a/256,y:b/256,w:(e-a)/256,h:(f-b)/256}:{x:.25,y:.3,w:.5,h:.4};
-}
-function loadPremium(src){
- tplPremium=new Image();
- tplPremium.onload=()=>{detectPremium();posPremium=targetPremium=null;drawPremium()};
- tplPremium.src=src;
-}
-function qrPremiumSize(){return Math.min(slotPremium.w,slotPremium.h)*S*(zoomPremiumNow/100)}
-function drawPremium(){
- ctxPremium.clearRect(0,0,S,S);
- if(tplPremium.src)ctxPremium.drawImage(tplPremium,0,0,S,S);
- if(!qrPremiumImg)return;
- let size=qrPremiumSize();
- if(!posPremium){
-  posPremium={x:slotPremium.x*S+(slotPremium.w*S-size)/2,y:slotPremium.y*S+(slotPremium.h*S-size)/2};
-  targetPremium={...posPremium};
- }
- let q=qrPremiumImg;
- if(hapusPremium.checked){
-  if(!whitePremiumCache)whitePremiumCache=white(qrPremiumImg);
-  q=whitePremiumCache;
- }
- ctxPremium.drawImage(q,posPremium.x,posPremium.y,size,size);
-}
-(function physicsPremium(){
- zoomPremiumNow+=(zoomPremium.value-zoomPremiumNow)*.14;
- if(posPremium&&targetPremium){
-  if(!dragPremium){
-   targetPremium.x+=velPremium.x;targetPremium.y+=velPremium.y;
-   velPremium.x*=.92;velPremium.y*=.92;
+  for(let i=1;i<=30;i++){
+    let nama=o.awalan+i+'.jpg',img=new Image();
+    img.onload=()=>{
+      let el=document.createElement('img');el.src=nama;
+      el.onclick=()=>{
+        o.grid.querySelectorAll('img').forEach(e=>e.classList.remove('on'));
+        el.classList.add('on');tpl=img;gambar();
+      };
+      o.grid.appendChild(el);
+      if(!tpl){tpl=img;el.classList.add('on');gambar();}
+    };
+    img.src=nama;
   }
-  posPremium.x+=(targetPremium.x-posPremium.x)*.22;
-  posPremium.y+=(targetPremium.y-posPremium.y)*.22;
-  drawPremium();
- }
- requestAnimationFrame(physicsPremium);
-})();
 
-qrPremium.onchange=e=>{
- let f=e.target.files[0];if(!f)return;
- loadingPremium.classList.add('on');
- let i=new Image();
- i.onload=()=>setTimeout(()=>{
-  qrPremiumImg=crop(i);whitePremiumCache=null;
-  posPremium=targetPremium=null;velPremium={x:0,y:0};
-  drawPremium();loadingPremium.classList.remove('on');
- },450);
- i.onerror=()=>loadingPremium.classList.remove('on');
- i.src=URL.createObjectURL(f);
-};
-hapusPremium.onchange=drawPremium;
+  function prosesQR(){
+    if(!qrAsli){qr=null;return;}
+    let skala=Math.min(1,900/Math.max(qrAsli.width,qrAsli.height));
+    let c=document.createElement('canvas');
+    c.width=qrAsli.width*skala;c.height=qrAsli.height*skala;
+    let t=c.getContext('2d');t.drawImage(qrAsli,0,0,c.width,c.height);
+    if(o.hapus.checked){
+      let d=t.getImageData(0,0,c.width,c.height);
+      for(let i=0;i<d.data.length;i+=4){
+        if(d.data[i]>235&&d.data[i+1]>235&&d.data[i+2]>235)d.data[i+3]=0;
+      }
+      t.putImageData(d,0,0);
+    }
+    qr=c;
+  }
 
-function pointPremium(e){let r=cvPremium.getBoundingClientRect();
-return{x:(e.clientX-r.left)*S/r.width,y:(e.clientY-r.top)*S/r.height}}
-cvPremium.onpointerdown=e=>{
- if(!qrPremiumImg||!targetPremium)return;
- let p=pointPremium(e),s=qrPremiumSize();
- if(p.x>targetPremium.x&&p.x<targetPremium.x+s&&p.y>targetPremium.y&&p.y<targetPremium.y+s){
-  dragPremium={dx:p.x-targetPremium.x,dy:p.y-targetPremium.y};
-  lastPremium=p;velPremium={x:0,y:0};
-  cvPremium.setPointerCapture(e.pointerId);
- }
-};
-cvPremium.onpointermove=e=>{
- if(!dragPremium)return;
- let p=pointPremium(e);
- velPremium={x:p.x-lastPremium.x,y:p.y-lastPremium.y};
- lastPremium=p;
- targetPremium.x=p.x-dragPremium.dx;
- targetPremium.y=p.y-dragPremium.dy;
-};
-cvPremium.onpointerup=()=>dragPremium=null;
+  o.file.onchange=()=>{
+    let f=o.file.files[0];if(!f)return;
+    let img=new Image();
+    img.onload=()=>{
+      qrAsli=img;prosesQR();
+      x=S/2;y=S/2;ukuran=380;sudut=0;terkunci=false;gambar();
+    };
+    img.src=URL.createObjectURL(f);
+  };
+  o.hapus.onchange=()=>{prosesQR();gambar();};
 
-dlPremium.onclick=()=>{
- if(targetPremium)posPremium={...targetPremium};
- zoomPremiumNow=+zoomPremium.value;drawPremium();
- let a=document.createElement('a');
- a.download='logoqr-premium-fullhd.jpg';
- a.href=cvPremium.toDataURL('image/jpeg',.95);a.click();
-};
+  function ukuranGambar(){
+    if(!qr)return[0,0];
+    let r=qr.width/qr.height;
+    return r>=1?[ukuran,ukuran/r]:[ukuran*r,ukuran];
+  }
 
-tampilPremium();
-loadPremium('premium1.jpg');
-if(localStorage.premium==='yes')bukaPremium();
-ambilOnline();
+  function gambar(){
+    if(antri)return;antri=true;
+    requestAnimationFrame(()=>{
+      antri=false;
+      ctx.clearRect(0,0,S,S);
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
+      if(tpl)ctx.drawImage(tpl,0,0,S,S);
+      if(!qr)return;
+      let[w,h]=ukuranGambar();
+      ctx.save();ctx.translate(x,y);ctx.rotate(sudut);
+      ctx.drawImage(qr,-w/2,-h/2,w,h);
+      if(!terkunci){
+        ctx.strokeStyle='#2196f3';ctx.lineWidth=4;
+        ctx.strokeRect(-w/2,-h/2,w,h);
+        ctx.beginPath();ctx.moveTo(0,-h/2);ctx.lineTo(0,-h/2-65);ctx.stroke();
+        ctx.fillStyle='#fff';
+        [[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2],[0,-h/2-65]].forEach(p=>{
+          ctx.beginPath();ctx.arc(p[0],p[1],17,0,7);ctx.fill();ctx.stroke();
+        });
+        ctx.fillStyle='#e53935';
+        ctx.beginPath();ctx.arc(-w/2-45,h/2+45,26,0,7);ctx.fill();
+        ctx.strokeStyle='#fff';ctx.lineWidth=7;
+        ctx.beginPath();
+        ctx.moveTo(-w/2-57,h/2+33);ctx.lineTo(-w/2-33,h/2+57);
+        ctx.moveTo(-w/2-33,h/2+33);ctx.lineTo(-w/2-57,h/2+57);
+        ctx.stroke();
+        ctx.fillStyle='#43a047';
+        ctx.beginPath();ctx.arc(w/2+45,h/2+45,26,0,7);ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(w/2+30,h/2+45);ctx.lineTo(w/2+41,h/2+57);ctx.lineTo(w/2+61,h/2+31);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+
+  function keLokal(e){
+    let r=cv.getBoundingClientRect();
+    let px=(e.clientX-r.left)*S/r.width,py=(e.clientY-r.top)*S/r.height;
+    let dx=px-x,dy=py-y,c=Math.cos(-sudut),s=Math.sin(-sudut);
+    return[dx*c-dy*s,dx*s+dy*c];
+  }
+  function dekat(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])<50;}
+
+  cv.onpointerdown=e=>{
+    if(!qr)return;
+    cv.setPointerCapture(e.pointerId);
+    let p=keLokal(e),[w,h]=ukuranGambar();
+    if(terkunci){
+      if(Math.abs(p[0])<w/2&&Math.abs(p[1])<h/2){terkunci=false;gambar();}
+      return;
+    }
+    if(dekat(p,[w/2+45,h/2+45])){terkunci=true;gambar();return;}
+    if(dekat(p,[-w/2-45,h/2+45])){qr=null;qrAsli=null;gambar();return;}
+    if(dekat(p,[0,-h/2-65]))mode='puter';
+    else if([[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]].some(t=>dekat(p,t)))mode='ukuran';
+    else if(Math.abs(p[0])<w/2&&Math.abs(p[1])<h/2)mode='geser';
+    else mode=null;
+    awal={p:p,x:x,y:y,ukuran:ukuran,jarak:Math.hypot(p[0],p[1])};
+  };
+
+  cv.onpointermove=e=>{
+    if(!mode||!awal)return;
+    let p=keLokal(e);
+    if(mode==='geser'){
+      x=awal.x+(p[0]-awal.p[0])*Math.cos(sudut)-(p[1]-awal.p[1])*Math.sin(sudut);
+      y=awal.y+(p[0]-awal.p[0])*Math.sin(sudut)+(p[1]-awal.p[1])*Math.cos(sudut);
+    }
+    if(mode==='ukuran'){
+      ukuran=Math.max(60,Math.min(1000,awal.ukuran*Math.hypot(p[0],p[1])/awal.jarak));
+    }
+    if(mode==='puter'){
+      let r=cv.getBoundingClientRect();
+      let cx=r.left+x/S*r.width,cy=r.top+y/S*r.height;
+      sudut=Math.atan2(e.clientY-cy,e.clientX-cx)+Math.PI/2;
+    }
+    gambar();
+  };
+  cv.onpointerup=cv.onpointercancel=()=>{mode=null;awal=null;};
+
+  o.dl.onclick=()=>{
+    let c=document.createElement('canvas');c.width=2048;c.height=2048;
+    let t=c.getContext('2d'),k=2048/S;
+    t.fillStyle='#fff';t.fillRect(0,0,2048,2048);
+    if(tpl)t.drawImage(tpl,0,0,2048,2048);
+    if(qr){
+      let[w,h]=ukuranGambar();
+      t.save();t.translate(x*k,y*k);t.rotate(sudut);
+      t.drawImage(qrAsli,-w*k/2,-h*k/2,w*k,h*k);
+      t.restore();
+    }
+    let a=document.createElement('a');
+    a.download='qris-arsya.png';a.href=c.toDataURL('image/png');a.click();
+  };
+  gambar();
+}
+
+bikinMaker({cv:document.getElementById('cv'),grid:document.getElementById('grid'),
+file:document.getElementById('qr'),hapus:document.getElementById('hapus'),
+dl:document.getElementById('dl'),awalan:'logoqr'});
+
+bikinMaker({cv:document.getElementById('cvPremium'),grid:document.getElementById('premiumGrid'),
+file:document.getElementById('qrPremium'),hapus:document.getElementById('hapusPremium'),
+dl:document.getElementById('dlPremium'),awalan:'premium'});
+
+document.getElementById('cekKode').onclick=()=>{
+  let kode=document.getElementById('kodePremium').value.trim().toUpperCase();
+  let status=document.getElementById('premiumStatus');
+  if(/^ARSYA-[A-Z0-9]{10}-[A-Z0-9]{7}$/.test(kode)){
+    document.getElementById('lockedWrap').classList.remove('terkunci');
+    document.getElementById('lockedWrap').classList.add('kebuka');
+    document.getElementById('premiumMaker').classList.add('on');
+    status.textContent='Premium kebuka.';
+  }else status.textContent='Kode salah, cek lagi dari admin.';
+};
 </script>
 </body>
 </html>
